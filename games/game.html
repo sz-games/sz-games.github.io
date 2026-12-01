@@ -13,14 +13,21 @@
       data-domain="sz-games.github.io"
       src="https://stats.senty.com.au/js/script.outbound-links.pageview-props.tagged-events.js"
     ></script>
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3723218062742398"
-      crossorigin="anonymous"
-      data-ad-channel="9267153333"
-      data-ad-client="ca-pub-3723218062742398"
-      data-ad-frequency-hint="15s"
-    ></script>
+    <script>
+      // FL-2843: AdSense flagged this game for copyright; do not load AdSense on denylisted slugs.
+      var adsenseDeny = ['monkey-mart']
+      var gameParam = (new URLSearchParams(location.search).get('game') || '').toLowerCase()
+      if (!adsenseDeny.some(function (g) { return gameParam.indexOf(g) !== -1 })) {
+        var ad = document.createElement('script')
+        ad.async = true
+        ad.crossOrigin = 'anonymous'
+        ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3723218062742398'
+        ad.setAttribute('data-ad-channel', '9267153333')
+        ad.setAttribute('data-ad-client', 'ca-pub-3723218062742398')
+        ad.setAttribute('data-ad-frequency-hint', '15s')
+        document.head.appendChild(ad)
+      }
+    </script>
 
     <script>
       window.plausible =
