@@ -73,6 +73,13 @@ class BeforeopHeadTest(unittest.TestCase):
         self.assertNotEqual(descs, home_descs)
         self.assertIn("Beta Test Portal", title)
 
+    def test_slope_descriptions_describe_slope(self):
+        html = (ROOT / "Slope.html").read_text()
+        descs = re.findall(r'name="description"[^>]*?content="([^"]*)"', html, re.S)
+        self.assertTrue(descs)
+        for desc in descs:
+            self.assertTrue(desc.startswith("Slope is"), desc)
+
 
 if __name__ == "__main__":
     unittest.main()
